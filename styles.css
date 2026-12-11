@@ -1535,6 +1535,15 @@ h1::after {
   line-height: 1.1;
 }
 
+.cart-item p.cart-item__desc {
+  margin: 0.08rem 0 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
 .cart-item p {
   margin: 0.15rem 0 0;
   color: var(--ink-soft);

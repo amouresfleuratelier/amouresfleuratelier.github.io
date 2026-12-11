@@ -798,6 +798,7 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
 
   function init(data) {
     state.data = data;
+    hydrateCartDescriptions();
     if (document.body.getAttribute("data-page") === "checkout") {
       renderCart();
       if (els.orderForm && els.sendPanel.hidden) renderOrderPreview();
@@ -916,8 +917,13 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
     if (els.orderForm && els.sendPanel && els.sendPanel.hidden) renderOrderPreview();
   }
 
+  function catalogueProduct(id) {
+    if (!state.data || !state.data.products) return null;
+    return state.data.products.find(function (entry) { return entry.id === id; }) || null;
+  }
+
   function unitPrice(item) {
-    const product = state.data && state.data.products.find(function (entry) { return entry.id === item.id; });
+    const product = catalogueProduct(item.id);
     if (product && typeof product.price_php === "number") return product.price_php;
     return item.price_php;
   }
@@ -947,10 +953,33 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
     els.cartToggle.setAttribute("aria-label", label);
   }
 
+  function itemDescription(item) {
+    const stored = item && typeof item.description === "string" ? oneLine(item.description) : "";
+    if (stored) return stored;
+    const product = catalogueProduct(item && item.id);
+    return product ? oneLine(product.description) : "";
+  }
+
+  function hydrateCartDescriptions() {
+    if (!state.data || !state.data.products) return;
+    let changed = false;
+    cart.forEach(function (item) {
+      if (item && typeof item.description === "string" && oneLine(item.description)) return;
+      const product = catalogueProduct(item && item.id);
+      const description = product ? oneLine(product.description) : "";
+      if (!description) return;
+      item.description = description;
+      changed = true;
+    });
+    if (changed) localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  }
+
   function itemLine(item) {
     const name = item.qty + "x " + (item.name || "Bouquet");
-    if (item.wrapper) return name + " (Wrapper: " + item.wrapper + ")";
-    return name;
+    const description = itemDescription(item);
+    const titled = description ? name + " " + description : name;
+    if (item.wrapper) return titled + " (Wrapper: " + item.wrapper + ")";
+    return titled;
   }
 
   function designLines() {
@@ -1024,12 +1053,13 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
       const price = unitPrice(item) * item.qty;
       const meta = [sizeLabel(item.size || "")];
       if (item.wrapper) meta.push(item.wrapper);
+      const description = itemDescription(item);
+      const main = [el("h3", {}, [item.name || "Bouquet"])];
+      if (description) main.push(el("p", { class: "cart-item__desc" }, [description]));
+      main.push(el("p", {}, [meta.join(" · ")]));
+      main.push(el("p", { class: "price" }, [formatPrice(price)]));
       return el("article", { class: "cart-item" }, [
-        el("div", { class: "cart-item__main" }, [
-          el("h3", {}, [item.name || "Bouquet"]),
-          el("p", {}, [meta.join(" · ")]),
-          el("p", { class: "price" }, [formatPrice(price)])
-        ]),
+        el("div", { class: "cart-item__main" }, main),
         el("div", { class: "qty" }, [
           el("button", { type: "button", "aria-label": "Decrease quantity", onClick: function () { changeQty(item, -1); } }, ["−"]),
           el("span", {}, [String(item.qty)]),
@@ -1050,12 +1080,18 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
   function addToCart(product, wrapper) {
     const key = product.id + "\n" + (wrapper || "");
     const found = cart.find(function (item) { return item.key === key; });
-    if (found) found.qty += 1;
-    else {
+    const description = oneLine(product.description);
+    if (found) {
+      found.qty += 1;
+      if (!(typeof found.description === "string" && oneLine(found.description)) && description) {
+        found.description = description;
+      }
+    } else {
       cart.push({
         key: key,
         id: product.id,
         name: product.name || "Bouquet",
+        description: description,
         size: product.size || "",
         wrapper: wrapper || "",
         price_php: product.price_php,
