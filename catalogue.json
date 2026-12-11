@@ -175,6 +175,32 @@
       "image": "images/products/medium-thumbelina-with-1-gerbera-daisy-and-2-sunflowers.jpg"
     },
     {
+      "id": "medium-thumbelina-with-3-mini-sunflowers",
+      "name": "Medium Thumbelina",
+      "description": "with 3 Mini Sunflowers",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Medium",
+      "price_php": 750,
+      "currency": "PHP",
+      "style": "with burlap wrapper",
+      "notes": null,
+      "image": "images/products/medium-thumbelina-with-3-mini-sunflowers.jpg"
+    },
+    {
+      "id": "mini-thumbelina-with-1-gerbera-daisy-and-3-carnations",
+      "name": "Mini Thumbelina",
+      "description": "with 1 Gerbera Daisy and 3 Carnations",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Mini",
+      "price_php": 800,
+      "currency": "PHP",
+      "style": "with burlap wrapper",
+      "notes": null,
+      "image": "images/products/mini-thumbelina-with-1-gerbera-daisy-and-3-carnations.jpg"
+    },
+    {
       "id": "semi-large-thumbelina-with-1-mini-sunflower-3-gerbera-daisies-roses-gypsophila",
       "name": "Semi-Large Thumbelina",
       "description": "with 1 Mini Sunflower, 3 Gerbera Daisies, Roses, Gypsophila",
@@ -240,6 +266,19 @@
       "image": "images/products/mini-bouquet-with-4-mini-sunflowers.jpg"
     },
     {
+      "id": "mini-bouquet-with-6-gerbera-daisies",
+      "name": "Mini Bouquet",
+      "description": "with 6 Gerbera Daisies",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Mini",
+      "price_php": 650,
+      "currency": "PHP",
+      "style": "with burlap wrapper",
+      "notes": null,
+      "image": "images/products/mini-bouquet-with-6-gerbera-daisies.jpg"
+    },
+    {
       "id": "large-gerbera-bouquet-with-6-gerbera-daisies",
       "name": "Large Gerbera Bouquet",
       "description": "with 6 Gerbera Daisies",
@@ -277,6 +316,19 @@
       "style": "with regular wrapper",
       "notes": null,
       "image": "images/products/large-bouquet-with-4-gerbera-daisies-roses.jpg"
+    },
+    {
+      "id": "large-bouquet-with-2-lilies-3-gerbera-daisies-and-3-carnations",
+      "name": "Large Bouquet",
+      "description": "with 2 Lilies, 3 Gerbera Daisies and 3 Carnations",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Large",
+      "price_php": 2500,
+      "currency": "PHP",
+      "style": "with regular wrapper",
+      "notes": null,
+      "image": "images/products/large-bouquet-with-2-lilies-3-gerbera-daisies-and-3-carnations.jpg"
     },
     {
       "id": "extra-large-bouquet-with-4-gerbera-daisies-roses-with-more-fillers",
