@@ -1894,8 +1894,6 @@ h1::after {
 .bloom-hero {
   margin: 0;
   min-width: 0;
-  overflow: hidden;
-  border: 1px solid rgba(80, 48, 52, 0.08);
   border-radius: 1.2rem;
   background: var(--paper-2);
   box-shadow: var(--shadow);
@@ -1906,6 +1904,22 @@ h1::after {
   display: block;
   width: 100%;
   height: auto;
+  /* Reserve the real frame before the file loads, so lazy images
+     still have a size and are not stuck as empty tiles. */
+  aspect-ratio: 3 / 4;
+  border-radius: 1.05rem;
+  object-fit: contain;
+  background: var(--paper-2);
+}
+
+.bloom-hero img {
+  aspect-ratio: 3 / 4;
+  border-radius: 1.2rem;
+  object-fit: contain;
+}
+
+.bloom-shot--wide img {
+  aspect-ratio: 4 / 3;
 }
 
 .bloom-packages,
@@ -2064,11 +2078,8 @@ h1::after {
 
 .bloom-shot {
   margin: 0;
-  overflow: hidden;
-  border: 1px solid rgba(80, 48, 52, 0.08);
+  min-width: 0;
   border-radius: 1.05rem;
-  background: var(--paper-2);
-  box-shadow: var(--shadow);
 }
 
 @media (min-width: 720px) {
@@ -2079,12 +2090,6 @@ h1::after {
 
   .bloom-shot--wide {
     grid-column: 1 / -1;
-  }
-
-  .bloom-shot--end {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: calc(50% - 0.45rem);
   }
 }
 
@@ -2103,14 +2108,15 @@ h1::after {
 
 @media (min-width: 960px) {
   .bloom-top {
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: minmax(0, 26rem) minmax(0, 36rem);
+    justify-content: center;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.75rem;
     margin-bottom: 1.5rem;
   }
 
-  .bloom-top .bloom-packages {
-    max-width: none;
+  .bloom-hero {
+    width: 100%;
   }
 }
 
