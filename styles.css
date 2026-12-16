@@ -2091,12 +2091,6 @@ h1::after {
   .bloom-shot--wide {
     grid-column: 1 / -1;
   }
-
-  .bloom-shot--end {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: calc(50% - 0.45rem);
-  }
 }
 
 @media (min-width: 860px) {
