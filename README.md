@@ -8,7 +8,7 @@ Prices, sizes, descriptions, and bouquet photos come from the shop’s flower ca
 
 - `index.html` — welcome page
 - `shop.html` — flower catalogue, with size and price filters
-- `bloom.html` — Bloom Atelier (details coming soon)
+- `bloom.html` — Bloom Atelier, the make-your-own floral bag booth
 - `classes.html` — Private Hobby Classes (details coming soon)
 
 Links are relative, so the site keeps working if the repository moves to another GitHub account. GitHub Pages should deploy from the `main` branch, folder `/` (root). The public address follows whichever account owns the repository.
