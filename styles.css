@@ -1830,3 +1830,298 @@ h1::after {
   text-align: center;
   box-shadow: 0 10px 24px rgba(163, 59, 80, 0.28);
 }
+
+.bloom-page .lede {
+  text-wrap: pretty;
+}
+
+.bloom-back {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 48px;
+  margin: 0 auto 0.85rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(209, 80, 104, 0.4);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--rose-deep);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bloom-back:hover,
+.bloom-back:focus-visible {
+  background: var(--blush);
+  color: var(--rose-deep);
+}
+
+.bloom-top,
+.bloom-split {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.bloom-top {
+  margin-bottom: 1.7rem;
+}
+
+.bloom-section {
+  min-width: 0;
+  padding-bottom: 1.7rem;
+}
+
+.bloom-top .bloom-section {
+  padding-bottom: 0;
+}
+
+.bloom-section h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 5.4vw, 2.45rem);
+  line-height: 1;
+  text-align: left;
+}
+
+.bloom-section h2::after {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 1px;
+  margin: 0.5rem 0 0;
+  background: var(--rose);
+}
+
+.bloom-hero {
+  margin: 0;
+  min-width: 0;
+  border-radius: 1.2rem;
+  background: var(--paper-2);
+  box-shadow: var(--shadow);
+}
+
+.bloom-hero img,
+.bloom-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Reserve the real frame before the file loads, so lazy images
+     still have a size and are not stuck as empty tiles. */
+  aspect-ratio: 3 / 4;
+  border-radius: 1.05rem;
+  object-fit: contain;
+  background: var(--paper-2);
+}
+
+.bloom-hero img {
+  aspect-ratio: 3 / 4;
+  border-radius: 1.2rem;
+  object-fit: contain;
+}
+
+.bloom-shot--wide img {
+  aspect-ratio: 4 / 3;
+}
+
+.bloom-packages,
+.bloom-extra,
+.bloom-inclusions,
+.bloom-flowers,
+.bloom-gallery {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bloom-packages {
+  max-width: 36rem;
+  background: rgba(255, 247, 248, 0.78);
+  border: 1px solid rgba(180, 69, 98, 0.18);
+  border-radius: var(--radius);
+}
+
+.bloom-package {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.8rem 0.95rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.bloom-package:last-child {
+  border-bottom: 0;
+}
+
+.bloom-package dt {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 4.6vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.bloom-package dd {
+  margin: 0;
+  color: var(--rose-deep);
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 6vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bloom-flowers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.bloom-flowers li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgba(209, 80, 104, 0.32);
+  border-radius: 999px;
+  background: rgba(255, 248, 249, 0.92);
+  box-shadow: 0 6px 16px rgba(163, 59, 80, 0.06);
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+
+.bloom-inclusions,
+.bloom-extra {
+  max-width: 36rem;
+}
+
+.bloom-inclusions {
+  padding: 0.15rem 0.95rem;
+  text-align: left;
+  background: rgba(255, 247, 248, 0.78);
+  border: 1px solid rgba(180, 69, 98, 0.18);
+  border-radius: var(--radius);
+}
+
+.bloom-inclusions li {
+  position: relative;
+  padding: 0.7rem 0 0.7rem 1rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.bloom-inclusions li:last-child {
+  border-bottom: 0;
+}
+
+.bloom-inclusions li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.1rem;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: var(--blush-strong);
+}
+
+.bloom-addnote {
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+.bloom-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.bloom-extra li {
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(80, 48, 52, 0.08);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.bloom-attendant {
+  background: var(--blush);
+  border-color: rgba(209, 80, 104, 0.28);
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  line-height: 1.25;
+}
+
+.bloom-attendant strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--rose-deep);
+  font-size: 2.15rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.bloom-delivery {
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+.bloom-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.bloom-shot {
+  margin: 0;
+  min-width: 0;
+  border-radius: 1.05rem;
+}
+
+@media (min-width: 720px) {
+  .bloom-gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+  }
+
+  .bloom-shot--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 860px) {
+  .bloom-split {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .bloom-split .bloom-inclusions,
+  .bloom-split .bloom-extra {
+    max-width: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .bloom-top {
+    grid-template-columns: minmax(0, 26rem) minmax(0, 36rem);
+    justify-content: center;
+    align-items: center;
+    gap: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .bloom-hero {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom-back {
+    transition: none;
+  }
+}
