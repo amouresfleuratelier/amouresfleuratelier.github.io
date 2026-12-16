@@ -1922,6 +1922,11 @@ h1::after {
   aspect-ratio: 4 / 3;
 }
 
+/* bloom-21 is 1600×1152, a touch wider than 4:3. */
+.bloom-shot--window img {
+  aspect-ratio: 25 / 18;
+}
+
 .bloom-packages,
 .bloom-extra,
 .bloom-inclusions,
@@ -2090,6 +2095,13 @@ h1::after {
 
   .bloom-shot--wide {
     grid-column: 1 / -1;
+  }
+
+  /* One leftover portrait after the last wide row, same size as a paired tile. */
+  .bloom-shot--end {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 0.9rem) / 2);
   }
 }
 
